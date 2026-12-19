@@ -568,6 +568,7 @@ try {
 } catch (e) {}
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+showPasswordRecovery();
 let lastTick = 0;
 setInterval(() => {
   const rl = role();
