@@ -445,6 +445,25 @@ function wire() {
     b.dataset.exOk = '1'; b.click(); setTimeout(() => { delete b.dataset.exOk; syncNow(); }, 1500);
   }, true);
 
+  // ---- simple password recovery for accounts registered with a real email address
+  const forgot = document.getElementById('exrec-forgot-password');
+  if (forgot && !forgot.dataset.cloudWired) {
+    forgot.dataset.cloudWired = '1';
+    forgot.addEventListener('click', async () => {
+      const raw = document.getElementById('login-email').value.trim();
+      if (!raw.includes('@')) return toast('Email address needed', 'Phone-only accounts cannot receive a reset email. Contact the Ex-Rec administrator to reset that account.', 'warning');
+      if (!(await reachable())) return offlineBlock('request a password reset');
+      forgot.disabled = true;
+      try {
+        const redirect = 'https://excellentenebia-lgtm.github.io/Ex-Rec/';
+        await api('/auth/v1/recover?redirect_to=' + encodeURIComponent(redirect), { method: 'POST', body: { email: authEmail(raw, 'store') } });
+        toast('Check your email', 'If an account exists for that email, Supabase has sent a password-reset link. Open the newest email and choose a new password.', 'success');
+      } catch (err) {
+        toast('Could not send reset link', friendly(err), 'danger');
+      } finally { forgot.disabled = false; }
+    });
+  }
+
   // ---- store sign up and sign in
   if (typeof handleSignup === 'function') {
     const base = handleSignup;
