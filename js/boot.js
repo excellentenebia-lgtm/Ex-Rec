@@ -122,12 +122,6 @@ if (PAGE === 'admin') {
   const baseRender = renderAdminDashboard;
   renderAdminDashboard = () => { if (isAdminSession) baseRender(); };
   closeModal = () => { baseClose(); if (!isAdminSession) go('index'); };
-  handleAdminLogin = function (e) {
-    e.preventDefault();
-    const id = $id('admin-login-id').value.trim().toLowerCase();
-    const pass = $id('admin-login-pass').value.trim();
-    return showToast('Cloud Login Unavailable', 'The secure admin login service did not load. Refresh this page and try again.', 'danger');
-  };
   var showAdmin = () => { $id('admin-root').classList.remove('hidden'); renderAdminDashboard(); };
   const baseDelete = adminDeleteUser;
   adminDeleteUser = id => { if (confirm('Delete this account permanently?')) baseDelete(id); };
