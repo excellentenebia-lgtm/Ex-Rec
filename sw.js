@@ -1,5 +1,5 @@
 // Ex-Rec service worker: fast repeat loads with offline fallback.
-const VERSION = 'exrec-v40-local-only';
+const VERSION = 'exrec-v41-admin-entry-fix';
 const LOCAL = [
   './',
   'index.html',
