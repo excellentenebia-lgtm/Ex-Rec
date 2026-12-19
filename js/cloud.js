@@ -110,6 +110,45 @@ async function signIn(email, pass, rl) {
   return saveSession(r, rl);
 }
 
+// ------------------------------------------------------------------ Supabase password recovery
+function showPasswordRecovery() {
+  if (PAGE !== 'index') return;
+  const hashText = location.hash.replace(/^#/, '');
+  const params = new URLSearchParams(hashText);
+  if (params.get('type') !== 'recovery') return;
+  const token = params.get('access_token');
+  const root = document.createElement('div');
+  root.id = 'exrec-password-recovery';
+  root.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#12080b;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif';
+  root.innerHTML = '<form id="exrec-recovery-form" style="background:#fff;color:#222;width:100%;max-width:420px;padding:28px;border-radius:18px;box-sizing:border-box"><h2 style="margin:0 0 8px">Set a new password</h2><p style="color:#555;font-size:14px">Choose a new password for your Ex-Rec account.</p><label style="display:block;margin:18px 0 6px;font-size:13px">New password</label><input id="exrec-new-pass" type="password" minlength="6" required autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccc;border-radius:9px"><label style="display:block;margin:14px 0 6px;font-size:13px">Confirm new password</label><input id="exrec-confirm-pass" type="password" minlength="6" required autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccc;border-radius:9px"><button id="exrec-recovery-submit" type="submit" style="width:100%;margin-top:20px;padding:13px;border:0;border-radius:9px;background:#64152b;color:#fff;font-weight:bold">Update password</button><p id="exrec-recovery-message" role="status" style="font-size:13px;margin:14px 0 0"></p></form>';
+  document.body.appendChild(root);
+  const form = document.getElementById('exrec-recovery-form');
+  const message = document.getElementById('exrec-recovery-message');
+  const submit = document.getElementById('exrec-recovery-submit');
+  if (!token) {
+    message.textContent = 'This recovery link is incomplete or expired. Request a new password recovery email and open the newest link.';
+    submit.disabled = true;
+    return;
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const password = document.getElementById('exrec-new-pass').value;
+    const confirm = document.getElementById('exrec-confirm-pass').value;
+    if (password.length < 6) { message.textContent = 'Use at least 6 characters.'; return; }
+    if (password !== confirm) { message.textContent = 'The passwords do not match.'; return; }
+    submit.disabled = true; submit.textContent = 'Updating…'; message.textContent = '';
+    try {
+      await api('/auth/v1/user', { method: 'PUT', ses: { access_token: token }, body: { password } });
+      history.replaceState(null, '', location.pathname + location.search);
+      form.innerHTML = '<h2>Password updated</h2><p>Your password has been changed successfully. You can now close this message and sign in to Ex-Rec.</p><button type="button" id="exrec-recovery-done" style="width:100%;margin-top:16px;padding:13px;border:0;border-radius:9px;background:#64152b;color:#fff;font-weight:bold">Go to sign in</button>';
+      document.getElementById('exrec-recovery-done').addEventListener('click', () => root.remove());
+    } catch (err) {
+      message.textContent = /expired|invalid|token/i.test(err.message) ? 'This recovery link has expired or is invalid. Request a new recovery email.' : 'Could not update the password. Please try again.';
+      submit.disabled = false; submit.textContent = 'Update password';
+    }
+  });
+}
+
 // ------------------------------------------------------------------ snapshot: every record as a cloud document
 function splitUser(u) { const p = {}, x = {}; for (const k in u) { if (k === 'pass' || k === '_stub' || u[k] === undefined) continue; (scalar(u[k]) ? p : x)[k] = u[k]; } return { p, x }; }
 function snapshot(d, rl, uid) {
