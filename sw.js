@@ -50,7 +50,6 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !/^https?:/.test(request.url)) return;
   const url = new URL(request.url);
-  if (url.hostname.endsWith('supabase.co')) return;
 
   // Serve saved pages immediately; refresh them in the background.
   if (request.mode === 'navigate') {
