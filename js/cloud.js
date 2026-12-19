@@ -53,7 +53,7 @@ function writeDB(d, notify) {
   return true;
 }
 let meta = jget(META_KEY, null) || {};
-meta.shadow = meta.shadow || {}; meta.bad = meta.bad || {}; meta.evSent = meta.evSent || {};
+meta.shadow = meta.shadow || {}; meta.bad = meta.bad || {}; meta.evSent = meta.evSent || {}; meta.approvedNotice = meta.approvedNotice || {};
 const saveMeta = () => lsSet(META_KEY, JSON.stringify(meta));
 const ses = () => jget(SES_KEY, null);
 const role = () => (ses() && ses().role) || null;
@@ -219,6 +219,10 @@ function applyRows(d, rl, rows, snap0) {
       } else if (!dirty) {
         for (const k of Object.keys(u)) if (!scalar(u[k])) delete u[k];
         Object.assign(u, data); replaced.push(key);
+      }
+      if (c === 'users' && data.subscriptionStatus === 'active' && !meta.approvedNotice[id]) {
+        meta.approvedNotice[id] = 1; saveMeta();
+        toast('Account approved', 'Your Ex-Rec workspace is now active. Save or install this site on your phone so you can reopen it offline.', 'success');
       }
       changed = true; return;
     }
