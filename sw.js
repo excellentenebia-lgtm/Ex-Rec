@@ -1,5 +1,5 @@
 // Ex-Rec service worker: fast repeat loads with offline fallback.
-const VERSION = 'exrec-v34-local-only';
+const VERSION = 'exrec-v35-local-only';
 const LOCAL = [
   './',
   'index.html',
@@ -12,6 +12,7 @@ const LOCAL = [
   'icon-192.png',
   'icon-512.png',
   'js/admin.js',
+  'js/local-admin.js',
   'js/adminplus.js',
   'js/agent.js',
   'js/alerts.js',
