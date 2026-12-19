@@ -69,7 +69,6 @@ grant execute on function public.my_agent_id() to authenticated;
 grant execute on function public.my_agent_code() to authenticated;
 grant execute on function public.agent_sees_user(text) to authenticated;
 grant execute on function public.owns_user(text) to authenticated;
-revoke execute on function public.docs_guard() from public, anon, authenticated;
 
 -- ---------- who can read ----------
 drop policy if exists docs_select on public.docs;
@@ -214,6 +213,7 @@ end $$;
 drop trigger if exists docs_guard_trg on public.docs;
 create trigger docs_guard_trg before insert or update on public.docs
 for each row execute function public.docs_guard();
+revoke execute on function public.docs_guard() from public, anon, authenticated;
 
 -- =====================================================================
 -- LAST STEP (do this AFTER you create the admin login, see instructions):
