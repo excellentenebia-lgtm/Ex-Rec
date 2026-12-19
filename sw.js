@@ -1,6 +1,6 @@
 // Ex-Rec service worker: makes the site work offline.
 // BUMP "VERSION" every time you change any file, so phones download the new files.
-const VERSION = 'exrec-v27';
+const VERSION = 'exrec-v28-lite';
 const LOCAL = [
  "./",
  "admin.html",
