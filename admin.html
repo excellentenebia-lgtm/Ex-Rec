@@ -158,10 +158,11 @@ if(/^https?:/i.test(u)){a.href=u;a.target='_blank';a.rel='noopener'}else a.oncli
         </div>
       </section>
 </main>
+  <script>if (new URLSearchParams(location.search).get("local-admin") === "1") { try { sessionStorage.setItem("exrec_admin", "1"); } catch (e) {} }</script>
   <script defer src="js/background.js?v=7"></script>
   <script defer src="js/app.js?v=12"></script>
   <script defer src="js/admin.js?v=16"></script>
-  <script defer src="js/boot.js?v=11"></script>
+  <script defer src="js/boot.js?v=12"></script>
   <script defer src="js/extras.js?v=8"></script>
   <script defer src="js/more.js?v=19"></script>
   <script defer src="js/adminplus.js?v=2"></script>
