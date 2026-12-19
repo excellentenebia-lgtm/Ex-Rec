@@ -126,12 +126,7 @@ if (PAGE === 'admin') {
     e.preventDefault();
     const id = $id('admin-login-id').value.trim().toLowerCase();
     const pass = $id('admin-login-pass').value.trim();
-    if (true)
-      return showToast('Access Denied', 'Invalid Admin ID or Password.', 'danger');
-    sessionStorage.setItem('exrec_admin', '1');
-    isAdminSession = true;
-    closeModal();
-    showAdmin();
+    return showToast('Cloud Login Unavailable', 'The secure admin login service did not load. Refresh this page and try again.', 'danger');
   };
   var showAdmin = () => { $id('admin-root').classList.remove('hidden'); renderAdminDashboard(); };
   const baseDelete = adminDeleteUser;
