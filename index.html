@@ -27,6 +27,7 @@
   <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body class="bg-gradient-to-br from-rose-50 via-white to-burgundy-50 dark:from-[#12080b] dark:via-[#1a0b10] dark:to-[#0d0507] text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300 selection:bg-burgundy-800 selection:text-white" data-page="index">
+<script>try{localStorage.removeItem("exrec_cloud_session_v1");localStorage.removeItem("exrec_cloud_meta_v1");localStorage.removeItem("exrec_cloud_offline_v1");}catch(e){}</script>
 <div id="x-pre"><div>Rec.</div><h1>Ex-Rec</h1><p>By <a href="#" role="link">Exskcom Limited ↗</a></p></div>
 <script>(function(){var p=document.getElementById('x-pre'),a=p.querySelector('a'),u='';try{u=(JSON.parse(localStorage.getItem('exrec_platform_db_v2'))||{}).portfolioUrl||''}catch(e){}
 if(/^https?:/i.test(u)){a.href=u;a.target='_blank';a.rel='noopener'}else a.onclick=function(e){e.preventDefault();a.textContent='Portfolio coming soon'};var t=250;try{if(localStorage.getItem('exrec_seen')){p.innerHTML='<span class="x-tri"><i></i><i></i><i></i></span>';t=150}localStorage.setItem('exrec_seen','1')}catch(e){}setTimeout(function(){p.remove()},t)})()</script>
@@ -171,7 +172,6 @@ if(/^https?:/i.test(u)){a.href=u;a.target='_blank';a.rel='noopener'}else a.oncli
               <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Password</label>
               <input type="password" id="login-pass" required placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-burgundy-800 text-sm" />
             </div>
-            <div class="text-right"><button id="exrec-forgot-password" type="button" class="text-xs font-semibold text-burgundy-800 dark:text-rose-300 hover:underline">Forgot password?</button></div>
             <button type="submit" class="btn-tactile w-full py-3.5 rounded-2xl bg-gradient-to-r from-burgundy-800 to-crimson-600 text-white font-bold text-sm shadow-lg shadow-burgundy-800/30 flex items-center justify-center gap-2">
               <span>Unlock Dashboard</span>
               <i class="fa-solid fa-lock-open"></i>
@@ -315,6 +315,5 @@ if(/^https?:/i.test(u)){a.href=u;a.target='_blank';a.rel='noopener'}else a.oncli
   <script defer src="js/alerts.js?v=11"></script>
   <script defer src="js/pwa.js?v=3"></script>
   <script defer src="js/local-admin.js?v=2"></script>
-  <script defer src="js/cloud.js?v=8"></script>
 </body>
 </html>
