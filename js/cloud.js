@@ -5,7 +5,7 @@
 'use strict';
 const SB_URL = 'https://cvoekswlelsgnqxgqfyb.supabase.co';
 const SB_KEY = 'sb_publishable_e0e3wKdEXC3r0Rc8_NUUAQ_wVBp7KHz';
-const ADMIN_EMAIL = 'admin@exrec.ng';
+const ADMIN_EMAIL = 'enebiae@gmail.com';
 const DB_KEY = 'exrec_platform_db_v2', META_KEY = 'exrec_cloud_meta_v1', SES_KEY = 'exrec_cloud_session_v1';
 const EV_KEY = 'exrec_ref_events_v1', BOARD_KEY = 'exrec_board_v1', OFF_KEY = 'exrec_cloud_offline_v1';
 const PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
