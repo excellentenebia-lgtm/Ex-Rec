@@ -66,7 +66,7 @@ self.addEventListener('fetch', event => {
         if (response && response.ok) {
           const cache = await caches.open(VERSION);
           const key = url.pathname.split('/').pop() || 'index.html';
-          await cache.put(key, response.clone());
+          await cache.put(request, response.clone());
         }
         return response;
       });
