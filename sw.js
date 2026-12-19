@@ -1,5 +1,5 @@
 // Ex-Rec service worker: fast repeat loads with offline fallback.
-const VERSION = 'exrec-v38-cloud-sync';
+const VERSION = 'exrec-v39-cloud-sync';
 const LOCAL = [
   './',
   'index.html',
