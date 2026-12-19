@@ -1,9 +1,15 @@
-Ex-Rec website — ONLINE + OFFLINE EDITION
+Ex-Rec website — LOCAL-ONLY EDITION
 Open index.html (or use the GitHub Pages link).
 index.html = sign up and sign in, app.html = store workspace, admin.html = admin, agent.html = sub-admin.
-Supabase provides account login and the shared cloud database. Store records are saved on the device while offline and synchronized automatically when internet returns. The evening reminder asks stores to connect data and upload outstanding records before closing.
-After the account/payment is approved, users should install Ex-Rec or bookmark it so it is easy to reopen offline.
-Users can sign in on another device with internet to download their cloud records. Admin can review registered stores, payment receipts and sub-admin applications.
+
+Ex-Rec no longer connects to Supabase or any cloud database. Account details and business records are stored in the browser/device using local storage. Offline use is supported after the site has loaded and been saved/bookmarked.
+
+IMPORTANT LIMITATIONS
+- Data entered on one phone or computer does not automatically appear on another device.
+- Clearing browser data, changing browsers, or losing the device can remove locally stored records. Download backups regularly and keep them somewhere safe.
+- Admin approvals, registrations, receipts, and sub-admin records are local to the browser/device. There is no central shared account database.
+- A local-only website cannot provide secure server-side administrator authentication or shared access control.
+
 
 NEW IN v20 (sub-admin dashboard, agent.html)
 - Bank details: each sub-admin saves their account once (bank, 10-digit number, account name).
@@ -17,7 +23,7 @@ NEW IN v20 (sub-admin dashboard, agent.html)
   highlighted and a one-tap WhatsApp "Nudge" for stores that need follow-up.
 
 NOTE: like the rest of the site, link opens and demo views are saved in the browser they happen in
-(key exrec_ref_events_v1). On a real online database, send those events to the server so the
+(key exrec_ref_events_v1). On a real shared database, send those events to the server so the
 agent's funnel counts visits from shopkeepers' own phones. Account numbers are also stored in
 the browser until then.
 
