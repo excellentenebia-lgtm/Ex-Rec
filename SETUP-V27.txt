@@ -8,6 +8,12 @@ HOW IT WORKS
 5. When mobile data or Wi-Fi is switched on, pending records upload automatically. The evening reminder asks the store to sync before closing.
 6. The owner can sign in on another device with internet and retrieve the records saved in the cloud.
 
+
+SIGN-IN AND PASSWORD RECOVERY
+- Supabase Auth email confirmation must be OFF for the current phone/email registration flow to return a usable session immediately.
+- Accounts registered with a real email address can request a reset using “Forgot password?” on the sign-in screen.
+- Phone-only accounts use an internal sign-in alias and cannot receive an email reset link. Those accounts need an administrator-assisted reset until an SMS provider is configured.
+
 ADMIN
 - Admin signs in at admin.html using the approved Supabase admin account.
 - The dashboard lists registered stores and payment receipts for approval.
