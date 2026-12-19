@@ -1,5 +1,5 @@
 // Ex-Rec service worker: fast repeat loads with offline fallback.
-const VERSION = 'exrec-v32-auth-cache-fix';
+const VERSION = 'exrec-v33-admin-login-cache-fix';
 const LOCAL = [
   './',
   'index.html',
@@ -78,7 +78,7 @@ self.addEventListener('fetch', event => {
 
   // App assets are cache-first, with a quiet background refresh.
   event.respondWith((async () => {
-    const cached = await caches.match(request, { ignoreSearch: true });
+    const cached = await caches.match(request);
     const refresh = fetch(request).then(async response => {
       if (response && (response.ok || response.type === 'opaque')) {
         const cache = await caches.open(VERSION);
