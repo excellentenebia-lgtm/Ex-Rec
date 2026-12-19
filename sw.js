@@ -1,5 +1,5 @@
 // Ex-Rec service worker: fast repeat loads with offline fallback.
-const VERSION = 'exrec-v33-admin-login-cache-fix';
+const VERSION = 'exrec-v34-local-only';
 const LOCAL = [
   './',
   'index.html',
@@ -20,7 +20,6 @@ const LOCAL = [
   'js/background.js',
   'js/biz.js',
   'js/boot.js',
-  'js/cloud.js',
   'js/extras.js',
   'js/leaderboard.js',
   'js/more.js',
