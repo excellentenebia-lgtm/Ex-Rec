@@ -1,5 +1,5 @@
 // Ex-Rec service worker: fast repeat loads with offline fallback.
-const VERSION = 'exrec-v31-recovery-fix';
+const VERSION = 'exrec-v32-auth-cache-fix';
 const LOCAL = [
   './',
   'index.html',
@@ -55,7 +55,7 @@ self.addEventListener('fetch', event => {
   // Serve saved pages immediately; refresh them in the background.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
-      const cached = await caches.match(request, { ignoreSearch: true });
+      const cached = await caches.match(request);
       const refresh = fetch(request).then(async response => {
         if (response && response.ok) {
           const cache = await caches.open(VERSION);
