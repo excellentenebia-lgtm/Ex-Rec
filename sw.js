@@ -1,5 +1,5 @@
 // Ex-Rec service worker: fast repeat loads with offline fallback.
-const VERSION = 'exrec-v39-cloud-sync';
+const VERSION = 'exrec-v40-local-only';
 const LOCAL = [
   './',
   'index.html',
@@ -12,7 +12,6 @@ const LOCAL = [
   'icon-192.png',
   'icon-512.png',
   'js/admin.js',
-  'js/cloud.js',
   'js/local-admin.js',
   'js/adminplus.js',
   'js/agent.js',
@@ -51,7 +50,6 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !/^https?:/.test(request.url)) return;
   const url = new URL(request.url);
-  if (url.hostname.endsWith('supabase.co')) return;
 
   // Serve saved pages immediately; refresh them in the background.
   if (request.mode === 'navigate') {
