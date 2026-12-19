@@ -1,19 +1,22 @@
-EX-REC — LOCAL-ONLY EDITION
+EX-REC — ONLINE ACCOUNTS + OFFLINE RECORDING
 
-The current website no longer connects to Supabase.
+HOW IT WORKS
+1. A store registers while connected to the internet.
+2. Admin reviews the registration/payment receipt and approves the account.
+3. The store saves Ex-Rec to the phone home screen or browser bookmarks.
+4. Once approved and signed in, the store can record sales, expenses, stock and other logs offline.
+5. When mobile data or Wi-Fi is switched on, pending records upload automatically. The evening reminder asks the store to sync before closing.
+6. The owner can sign in on another device with internet and retrieve the records saved in the cloud.
 
-PUBLISH
-1) Keep the repository files together.
-2) GitHub Pages publishes index.html as the home page.
-3) Open the site and refresh after GitHub Pages finishes publishing.
+ADMIN
+- Admin signs in at admin.html using the approved Supabase admin account.
+- The dashboard lists registered stores and payment receipts for approval.
+- Sub-admin applications and their payment receipts appear in the Sub-admins area for approval.
+- Admin approvals are stored in the cloud and sync to the user's device.
 
-ADMIN ENTRANCE
-1) On the home page, press and hold “Every Naira & Second” for 6 seconds.
-2) When the hidden Admin button appears, press and hold it for 3 seconds.
-3) The admin dashboard opens in the same browser session.
-
-DATA STORAGE
-- Store accounts and records are saved in this browser's local storage.
-- Data does not synchronize between phones, computers, or different browsers.
-- Clearing site data or changing devices can make locally saved records unavailable.
-- The old Supabase setup is no longer part of the live website.
+TECHNICAL NOTES
+- Keep js/cloud.js loaded on index.html, app.html, admin.html and agent.html.
+- Do not remove the Supabase script or cloud tables.
+- Keep the service worker active; it caches the app shell for offline access.
+- The publishable key in js/cloud.js is public and is protected by Supabase Row Level Security. Never put a service-role key in website files.
+- Supabase table public.docs must have RLS enabled and authenticated SELECT, INSERT and UPDATE grants. The supplied supabase-setup.sql includes these grants and policies.
