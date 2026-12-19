@@ -143,7 +143,7 @@ function showPasswordRecovery() {
       form.innerHTML = '<h2>Password updated</h2><p>Your password has been changed successfully. You can now close this message and sign in to Ex-Rec.</p><button type="button" id="exrec-recovery-done" style="width:100%;margin-top:16px;padding:13px;border:0;border-radius:9px;background:#64152b;color:#fff;font-weight:bold">Go to sign in</button>';
       document.getElementById('exrec-recovery-done').addEventListener('click', () => root.remove());
     } catch (err) {
-      message.textContent = 'Password update failed' + (err.status ? ' (' + err.status + ')' : '') + ': ' + (err.message || 'Unknown error');
+      message.textContent = /same_password|different from the old password/i.test(err.message || '') ? 'Choose a different password. This account is already using the password you entered.' : 'Password update failed: ' + (err.message || 'Please request a fresh recovery email and try again.');
       submit.disabled = false; submit.textContent = 'Update password';
     }
   });
