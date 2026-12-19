@@ -116,6 +116,12 @@ submitPaymentReceipt = function (e) {
   baseReceipt(e);
 };
 
+// The hidden entrance grants this tab's local admin session before routing.
+if (PAGE === 'admin' && new URLSearchParams(location.search).get('local-admin') === '1') {
+  try { sessionStorage.setItem('exrec_admin', '1'); } catch (e) {}
+  isAdminSession = true;
+}
+
 if (PAGE === 'admin') {
   const askLogin = openAdminLoginModal;
   const baseClose = closeModal;
