@@ -148,6 +148,7 @@ function showPasswordRecovery() {
     }
   });
 }
+showPasswordRecovery();
 
 // ------------------------------------------------------------------ snapshot: every record as a cloud document
 function splitUser(u) { const p = {}, x = {}; for (const k in u) { if (k === 'pass' || k === '_stub' || u[k] === undefined) continue; (scalar(u[k]) ? p : x)[k] = u[k]; } return { p, x }; }
@@ -568,7 +569,6 @@ try {
 } catch (e) {}
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
-showPasswordRecovery();
 let lastTick = 0;
 setInterval(() => {
   const rl = role();
