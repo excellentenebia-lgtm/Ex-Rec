@@ -116,10 +116,10 @@ submitPaymentReceipt = function (e) {
   baseReceipt(e);
 };
 
-// The hidden entrance grants this tab's local admin session before routing.
-if (PAGE === 'admin' && new URLSearchParams(location.search).get('local-admin') === '1') {
-  try { sessionStorage.setItem('exrec_admin', '1'); } catch (e) {}
+// This is a local-only static site: the Admin page intentionally has no password prompt.
+if (PAGE === 'admin') {
   isAdminSession = true;
+  try { sessionStorage.setItem('exrec_admin', '1'); } catch (e) {}
 }
 
 if (PAGE === 'admin') {
@@ -131,7 +131,7 @@ if (PAGE === 'admin') {
   var showAdmin = () => { $id('admin-root').classList.remove('hidden'); renderAdminDashboard(); };
   const baseDelete = adminDeleteUser;
   adminDeleteUser = id => { if (confirm('Delete this account permanently?')) baseDelete(id); };
-  var startAdmin = () => isAdminSession ? showAdmin() : askLogin();
+  var startAdmin = () => { isAdminSession = true; showAdmin(); };
 } else {
   openAdminLoginModal = () => go('admin');
 }
