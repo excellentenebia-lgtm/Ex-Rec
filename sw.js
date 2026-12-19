@@ -1,5 +1,5 @@
 // Ex-Rec service worker: fast repeat loads with offline fallback.
-const VERSION = 'exrec-v30-fast';
+const VERSION = 'exrec-v31-recovery-fix';
 const LOCAL = [
   './',
   'index.html',
