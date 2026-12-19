@@ -34,7 +34,6 @@
       clearSecond();
       button.textContent = 'Keep holding…';
       secondTimer = setTimeout(() => {
-        try { sessionStorage.setItem('exrec_admin', '1'); } catch (e) {}
         button.textContent = 'Opening Admin…';
         location.href = 'admin.html';
       }, 3000);
