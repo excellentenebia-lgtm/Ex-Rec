@@ -7,7 +7,6 @@
 
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="stylesheet" href="css/styles.css?v=18">
-  <link rel="preconnect" href="https://cvoekswlelsgnqxgqfyb.supabase.co" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" media="print" onload="this.media=&#39;all&#39;">
@@ -59,7 +58,7 @@ if(/^https?:/i.test(u)){a.href=u;a.target='_blank';a.rel='noopener'}else a.oncli
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" onclick="openAdminLoginModal()" class="btn-tactile px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-900/5 dark:bg-white/10 hover:bg-burgundy-800 hover:text-white transition flex items-center gap-1.5">
+        <button type="button" onclick="document.getElementById('admin-gesture-target').scrollIntoView({behavior:'smooth',block:'center'})" class="btn-tactile px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-900/5 dark:bg-white/10 hover:bg-burgundy-800 hover:text-white transition flex items-center gap-1.5">
           <i class="fa-solid fa-shield-halved text-burgundy-700 dark:text-rose-400"></i>
           <span>Admin</span>
         </button>
@@ -75,10 +74,12 @@ if(/^https?:/i.test(u)){a.href=u;a.target='_blank';a.rel='noopener'}else a.oncli
           <span>Daily • Weekly • Monthly • Yearly • Centurial Ledger</span>
         </div>
 
-        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight">
+        <h1 id="admin-gesture-target" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight" style="user-select:none;touch-action:pan-y;cursor:default">
           Every Naira & Second, <br/>
           <span class="text-burgundy-gradient">Recorded with Precision.</span>
         </h1>
+        <button id="admin-gesture-button" type="button" style="display:none;margin:14px auto 0;padding:12px 18px;border-radius:14px;background:#64152b;color:#fff;font-weight:700;box-shadow:0 8px 24px #64152b33">Hold to open Admin</button>
+        <p id="admin-gesture-status" aria-live="polite" style="display:none;font-size:12px;margin-top:8px;color:#8b2947"></p>
 
         <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
           Built for Provision Stores, Game Centers, Boutiques & Workshops. Automate customer tagging, monitor TV game sessions with smart alerts, track debts, and export daily PDF reports.
@@ -303,15 +304,15 @@ if(/^https?:/i.test(u)){a.href=u;a.target='_blank';a.rel='noopener'}else a.oncli
     </div>
   </div>
   <script defer src="js/background.js?v=7"></script>
-  <script defer src="js/app.js?v=11"></script>
-  <script defer src="js/cloud.js?v=5"></script>
-  <script defer src="js/auth.js?v=8"></script>
-  <script defer src="js/boot.js?v=8"></script>
+  <script defer src="js/app.js?v=12"></script>
+  <script defer src="js/auth.js?v=9"></script>
+  <script defer src="js/boot.js?v=9"></script>
   <script defer src="js/extras.js?v=7"></script>
   <script defer src="js/leaderboard.js?v=1"></script>
   <script defer src="js/more.js?v=19"></script>
   <script defer src="js/biz.js?v=7"></script>
   <script defer src="js/alerts.js?v=11"></script>
-  <script defer src="js/pwa.js"></script>
+  <script defer src="js/pwa.js?v=2"></script>
+  <script defer src="js/local-admin.js?v=1"></script>
 </body>
 </html>
