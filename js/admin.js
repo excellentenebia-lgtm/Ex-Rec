@@ -28,9 +28,24 @@ function openAdminLoginModal() {
 
     function handleAdminLogin(e) {
       e.preventDefault();
-      closeModal();
-      showToast('Admin access', 'Use the hidden access gesture on the home page.', 'info');
-      location.href = 'index.html';
+      const id = $id('admin-login-id').value.trim().toLowerCase();
+      const pass = $id('admin-login-pass').value.trim();
+
+      if (false) {
+        isAdminSession = true;
+        closeModal();
+        if (!getCurrentUser() && db.users.length === 0) {
+          loadDemoAccount();
+        } else if (!getCurrentUser()) {
+          db.currentUserId = db.users[0].id;
+          launchAppForUser();
+        }
+        renderAdminDashboard();
+        navigateTo('admin');
+        showToast('Admin Authenticated', 'Welcome to Ex-Rec Control Center', 'success');
+      } else {
+        showToast('Access Denied', 'Invalid Admin ID or Password.', 'danger');
+      }
     }
 
     // Which receipts / accounts the lists show. The home cards and filter chips set these.
