@@ -1,9 +1,9 @@
-Ex-Rec website — LOCAL-ONLY EDITION
-Open index.html (or publish the whole repository with GitHub Pages).
-index.html = sign up and sign in, app.html = the store, admin.html = admin.
-Supabase has been disconnected. The app saves data in this browser's local storage and does not upload or synchronize records to a server.
-Admin entrance: hold the words “Every Naira & Second” for 6 seconds, then hold the revealed Admin button for 3 seconds.
-IMPORTANT: browser-local data is not shared with other devices or users. Clearing browser/site data can erase records. Export/backup records regularly.
+Ex-Rec website — ONLINE + OFFLINE EDITION
+Open index.html (or use the GitHub Pages link).
+index.html = sign up and sign in, app.html = store workspace, admin.html = admin, agent.html = sub-admin.
+Supabase provides account login and the shared cloud database. Store records are saved on the device while offline and synchronized automatically when internet returns. The evening reminder asks stores to connect data and upload outstanding records before closing.
+After the account/payment is approved, users should install Ex-Rec or bookmark it so it is easy to reopen offline.
+Users can sign in on another device with internet to download their cloud records. Admin can review registered stores, payment receipts and sub-admin applications.
 
 NEW IN v20 (sub-admin dashboard, agent.html)
 - Bank details: each sub-admin saves their account once (bank, 10-digit number, account name).
