@@ -1,28 +1,18 @@
-EX-REC — ONLINE ACCOUNTS + OFFLINE RECORDING
+EX-REC — LOCAL-ONLY / OFFLINE EDITION
 
 HOW IT WORKS
-1. A store registers while connected to the internet.
-2. Admin reviews the registration/payment receipt and approves the account.
-3. The store saves Ex-Rec to the phone home screen or browser bookmarks.
-4. Once approved and signed in, the store can record sales, expenses, stock and other logs offline.
-5. When mobile data or Wi-Fi is switched on, pending records upload automatically. The evening reminder asks the store to sync before closing.
-6. The owner can sign in on another device with internet and retrieve the records saved in the cloud.
+1. Open the website while connected to the internet so the app files can load.
+2. Save/bookmark the website or install it where the browser offers that option.
+3. Sign up and use Ex-Rec in that browser on that device.
+4. Sales, expenses, stock and other records are stored in that device's browser storage.
+5. Download backups regularly from Workspace Settings and keep copies somewhere safe.
 
+IMPORTANT
+- Ex-Rec has been disconnected from Supabase. It does not use Supabase Auth, database tables, APIs, or cloud synchronization.
+- Data is not shared between devices. A second phone or computer has its own separate local records.
+- Clearing browser data or losing the device may permanently remove records that have not been backed up.
+- Admin and sub-admin workflows are local to the browser/device. A static GitHub Pages website cannot securely authenticate an administrator without a trusted backend.
+- Do not put passwords, service keys, or other secrets in public website files.
 
-SIGN-IN AND PASSWORD RECOVERY
-- Supabase Auth email confirmation must be OFF for the current phone/email registration flow to return a usable session immediately.
-- Accounts registered with a real email address can request a reset using “Forgot password?” on the sign-in screen.
-- Phone-only accounts use an internal sign-in alias and cannot receive an email reset link. Those accounts need an administrator-assisted reset until an SMS provider is configured.
-
-ADMIN
-- Admin signs in at admin.html using the approved Supabase admin account.
-- The dashboard lists registered stores and payment receipts for approval.
-- Sub-admin applications and their payment receipts appear in the Sub-admins area for approval.
-- Admin approvals are stored in the cloud and sync to the user's device.
-
-TECHNICAL NOTES
-- Keep js/cloud.js loaded on index.html, app.html, admin.html and agent.html.
-- Do not remove the Supabase script or cloud tables.
-- Keep the service worker active; it caches the app shell for offline access.
-- The publishable key in js/cloud.js is public and is protected by Supabase Row Level Security. Never put a service-role key in website files.
-- Supabase table public.docs must have RLS enabled and authenticated SELECT, INSERT and UPDATE grants. The supplied supabase-setup.sql includes these grants and policies.
+SERVICE WORKER
+The service worker caches the app shell for repeat and offline access. The first visit still needs an internet connection to download the site files.
