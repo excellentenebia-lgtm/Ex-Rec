@@ -125,7 +125,7 @@ if (PAGE === 'admin') {
   var showAdmin = () => { $id('admin-root').classList.remove('hidden'); renderAdminDashboard(); };
   const baseDelete = adminDeleteUser;
   adminDeleteUser = id => { if (confirm('Delete this account permanently?')) baseDelete(id); };
-  var startAdmin = () => isAdminSession ? showAdmin() : askLogin();
+  var startAdmin = () => { if (isAdminSession) showAdmin(); else { showToast('Admin access', 'Use the hidden access gesture on the home page.', 'info'); go('index'); } };
 } else {
   openAdminLoginModal = () => go('admin');
 }
