@@ -36,7 +36,7 @@
       secondTimer = setTimeout(() => {
         button.textContent = 'Opening Admin…';
         try { sessionStorage.setItem('exrec_admin', '1'); } catch (e) {}
-        location.href = 'admin.html';
+        location.href = 'admin.html?local-admin=1';
       }, 3000);
     });
     ['pointerup','pointerleave','pointercancel'].forEach(type => button.addEventListener(type, () => {
