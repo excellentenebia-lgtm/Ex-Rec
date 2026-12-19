@@ -2,24 +2,24 @@ const photoBox = u => u && u.photo ? `<div class="grid grid-cols-2 gap-2"><figur
 function openAdminLoginModal() {
       toggleMenuDrawer(false);
       openModal(`
-        <div class="space-y-4">
+        <div class="space-y-4 w-full max-w-md mx-auto" style="max-height:78dvh;overflow-y:auto;padding:2px 2px max(12px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch">
           <div class="w-12 h-12 rounded-2xl bg-burgundy-800 text-white flex items-center justify-center text-xl">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
-          <h3 class="font-display font-extrabold text-xl">Ex-Rec Admin Verification Login</h3>
-          <p class="text-xs text-slate-500">Enter your Administrator email/ID and password to open the control panel.</p>
-          <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+          <h3 class="font-display font-extrabold text-xl">Ex-Rec Admin Login</h3>
+          <p class="text-sm text-slate-500">Sign in securely from any phone, tablet, or computer with your admin account. Internet is required.</p>
+          <form onsubmit="handleAdminLogin(event)" class="space-y-4" autocomplete="on">
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Admin Email / ID</label>
-              <input type="text" id="admin-login-id" required class="w-full px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-800" />
+              <label for="admin-login-id" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Admin Email</label>
+              <input type="email" id="admin-login-id" value="enebiae@gmail.com" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required class="w-full min-w-0 px-4 py-4 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-base focus:outline-none focus:ring-2 focus:ring-burgundy-800" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Admin Password</label>
-              <input type="password" id="admin-login-pass" placeholder="Enter Admin Password" required class="w-full px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-800" />
+              <label for="admin-login-pass" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Admin Password</label>
+              <input type="password" id="admin-login-pass" placeholder="Enter your password" autocomplete="current-password" required class="w-full min-w-0 px-4 py-4 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-base focus:outline-none focus:ring-2 focus:ring-burgundy-800" />
             </div>
-            <div class="flex gap-2 pt-2">
-              <button type="button" onclick="closeModal()" class="btn-tactile px-4 py-3 rounded-2xl ios-glass text-xs font-bold">Cancel</button>
-              <button type="submit" class="btn-tactile flex-1 py-3 rounded-2xl bg-burgundy-800 text-white text-xs font-bold shadow-lg">Enter Admin Dashboard</button>
+            <div class="flex flex-col-reverse sm:flex-row gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="btn-tactile w-full sm:w-auto px-4 py-4 rounded-2xl ios-glass text-sm font-bold">Cancel</button>
+              <button type="submit" class="btn-tactile w-full sm:flex-1 py-4 rounded-2xl bg-burgundy-800 text-white text-sm font-bold shadow-lg">Enter Admin Dashboard</button>
             </div>
           </form>
         </div>
