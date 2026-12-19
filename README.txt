@@ -1,8 +1,9 @@
-Ex-Rec website
-Open index.html (or upload the whole folder to a web host).
+Ex-Rec website — LOCAL-ONLY EDITION
+Open index.html (or publish the whole repository with GitHub Pages).
 index.html = sign up and sign in, app.html = the store, admin.html = admin.
-V27: ONLINE DATABASE (Supabase). Read SETUP-V27.txt first. Admin login is now created in Supabase (no password in the code).
-The app still works offline; js/cloud.js uploads records when data is on.
+Supabase has been disconnected. The app saves data in this browser's local storage and does not upload or synchronize records to a server.
+Admin entrance: hold the words “Every Naira & Second” for 6 seconds, then hold the revealed Admin button for 3 seconds.
+IMPORTANT: browser-local data is not shared with other devices or users. Clearing browser/site data can erase records. Export/backup records regularly.
 
 NEW IN v20 (sub-admin dashboard, agent.html)
 - Bank details: each sub-admin saves their account once (bank, 10-digit number, account name).
