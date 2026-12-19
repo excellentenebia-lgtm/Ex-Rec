@@ -1,5 +1,5 @@
 // Ex-Rec service worker: fast repeat loads with offline fallback.
-const VERSION = 'exrec-v29-fast';
+const VERSION = 'exrec-v30-fast';
 const LOCAL = [
   './',
   'index.html',
@@ -29,17 +29,11 @@ const LOCAL = [
   'js/qrcode.js',
   'js/updates.js'
 ];
-const OPTIONAL = [
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap'
-];
-
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    // Local app files are required; third-party fonts/icons are optional.
+    // Cache only same-origin app files. Do not delay worker activation on third-party CDNs.
     await cache.addAll(LOCAL);
-    await Promise.allSettled(OPTIONAL.map(url => cache.add(url)));
     await self.skipWaiting();
   })());
 });
