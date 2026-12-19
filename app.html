@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ex-Rec | My store</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" media="print" onload="this.media=&#39;all&#39;">
+
+  <!-- Tailwind CSS -->
+
+  <!-- Three.js for Ambient 3D Motion Hero & Background -->
+
+  <!-- Chart.js for Interactive Scrollable Analytics -->
+
+  <!-- jsPDF & AutoTable for Daily PDF Record Downloads -->
+
+  <!-- JSZip for Packaging Complete Full-Stack Project (HTML + Python Backend) -->
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media=&#39;all&#39;">
+
+  <link rel="stylesheet" href="css/styles.css?v=16">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body class="bg-gradient-to-br from-rose-50 via-white to-burgundy-50 dark:from-[#12080b] dark:via-[#1a0b10] dark:to-[#0d0507] text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300 selection:bg-burgundy-800 selection:text-white" data-page="app">
+<div id="x-pre"><div>Rec.</div><h1>Ex-Rec</h1><p>By <a href="#" role="link">Exskcom Limited ↗</a></p></div>
+<script>(function(){var p=document.getElementById('x-pre'),a=p.querySelector('a'),u='';try{u=(JSON.parse(localStorage.getItem('exrec_platform_db_v2'))||{}).portfolioUrl||''}catch(e){}
+if(/^https?:/i.test(u)){a.href=u;a.target='_blank';a.rel='noopener'}else a.onclick=function(e){e.preventDefault();a.textContent='Portfolio coming soon'};var t=2500;try{if(localStorage.getItem('exrec_seen')){p.innerHTML='<span class="x-tri"><i></i><i></i><i></i></span>';t=1000}localStorage.setItem('exrec_seen','1')}catch(e){}setTimeout(function(){p.remove()},t)})()</script>
+
+
+  
+  <canvas id="bg-canvas"></canvas>
+
+  
+  <div id="ios-toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
+
+  
+  <div id="global-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm transition-opacity">
+    <div id="global-modal-card" class="ios-glass w-full max-w-lg rounded-3xl p-6 sm:p-7 animate-pop-in relative max-h-[90vh] overflow-y-auto">
+      
+    </div>
+  </div>
+<div id="app-shell" class="relative z-10 flex min-h-screen flex-col">
+
+    
+    <header class="sticky top-0 z-40 ios-glass border-b border-white/40 dark:border-white/10 px-4 sm:px-6 py-3">
+      <div class="max-w-6xl mx-auto flex items-center justify-between">
+        
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMenuDrawer(true)" class="btn-tactile w-11 h-11 rounded-2xl bg-burgundy-800 text-white flex items-center justify-center shadow-md shadow-burgundy-800/25" aria-label="Open Menu">
+            <i class="fa-solid fa-bars-staggered text-lg"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="header-biz-name" class="font-display font-extrabold text-base sm:text-lg leading-tight truncate max-w-[160px] sm:max-w-xs">My Store</h1>
+              <span id="header-category-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-burgundy-800/10 text-burgundy-800 dark:bg-rose-500/20 dark:text-rose-300">Provision Store</span>
+            </div>
+            <p id="header-live-date" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium"></p>
+          </div>
+        </div>
+
+        
+        <div class="flex items-center gap-2 sm:gap-3">
+          
+          <button type="button" id="header-timer-pill" onclick="navigateTo('dashboard')" class="hidden btn-tactile px-3 py-1.5 rounded-full bg-crimson-600 text-white text-xs font-bold items-center gap-1.5 animate-pulse">
+            <i class="fa-solid fa-stopwatch"></i>
+            <span id="header-active-tvs">0 TVs</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('subscription')" id="header-sub-badge" class="btn-tactile px-3 py-1.5 rounded-full text-xs font-bold ios-glass text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+            <span id="header-sub-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="header-sub-text">Active Plan</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    
+    <div id="menu-drawer-backdrop" onclick="toggleMenuDrawer(false)" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden transition-opacity"></div>
+    <aside id="menu-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 ios-glass border-r border-white/40 dark:border-white/10 p-5 flex flex-col justify-between transform -translate-x-full transition-transform duration-300 ease-out">
+      <div class="overflow-y-auto pr-1">
+        
+        <div class="flex items-center justify-between pb-5 border-b border-slate-200/70 dark:border-white/10">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-burgundy-800 to-crimson-600 text-white font-display font-extrabold flex items-center justify-center" style="font-size:12px">Rec.</div>
+            <span class="font-display font-extrabold text-xl text-burgundy-gradient">Ex-Rec Menu</span>
+          </div>
+          <button type="button" onclick="toggleMenuDrawer(false)" class="btn-tactile w-9 h-9 rounded-xl bg-slate-200/60 dark:bg-white/10 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        
+        <nav class="mt-5 space-y-1.5">
+          <button type="button" onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-item btn-tactile w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-bold bg-burgundy-800 text-white shadow-md">
+            <i class="fa-solid fa-house w-5 text-center"></i>
+            <span>Home / Record Sale</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('products')" data-nav="products" class="nav-item btn-tactile w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-burgundy-800/10">
+            <i class="fa-solid fa-tags w-5 text-center text-burgundy-700 dark:text-rose-400"></i>
+            <span>My Products & Prices</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('inventory')" data-nav="inventory" class="nav-item btn-tactile w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-burgundy-800/10">
+            <i class="fa-solid fa-boxes-stacked w-5 text-center text-amber-600"></i>
+            <span>Goods In</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('debts')" data-nav="debts" class="nav-item btn-tactile w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-burgundy-800/10">
+            <div class="flex items-center gap-3.5">
+              <i class="fa-solid fa-hand-holding-dollar w-5 text-center text-crimson-600"></i>
+              <span>Debts (Not Paid)</span>
+            </div>
+            <span id="menu-debt-count" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-crimson-600/15 text-crimson-600">0</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('records')" data-nav="records" class="nav-item btn-tactile w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-burgundy-800/10">
+            <i class="fa-solid fa-receipt w-5 text-center text-emerald-600"></i>
+            <span>Today's Record & PDF</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('analytics')" data-nav="analytics" class="nav-item btn-tactile w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-burgundy-800/10">
+            <i class="fa-solid fa-chart-line w-5 text-center text-indigo-600"></i>
+            <span>Analytics & Ledger</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('subscription')" data-nav="subscription" class="nav-item btn-tactile w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-burgundy-800/10">
+            <i class="fa-solid fa-crown w-5 text-center text-amber-500"></i>
+            <span>Subscription Plans</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('contact')" data-nav="contact" class="nav-item btn-tactile w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-burgundy-800/10">
+            <i class="fa-brands fa-whatsapp w-5 text-center text-emerald-500"></i>
+            <span>Support & WhatsApp</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('settings')" data-nav="settings" class="nav-item btn-tactile w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-burgundy-800/10">
+            <i class="fa-solid fa-gear w-5 text-center text-slate-500"></i>
+            <span>Settings & Theme</span>
+          </button>
+        </nav>
+      </div>
+
+      
+      <div class="pt-4 border-t border-slate-200/70 dark:border-white/10 space-y-2">
+        <button type="button" onclick="logoutUser()" class="btn-tactile w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-500 hover:text-crimson-600 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    
+    
+    
+    <div id="expired-lock-overlay" class="hidden fixed inset-0 z-30 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="ios-glass max-w-md w-full rounded-[2rem] p-7 text-center space-y-4 animate-pop-in">
+        <div class="w-16 h-16 rounded-3xl bg-crimson-600/15 text-crimson-600 flex items-center justify-center text-3xl mx-auto">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h2 id="lock-overlay-title" class="font-display font-extrabold text-2xl">Account Activation Required</h2>
+        <p id="lock-overlay-desc" class="text-sm text-slate-600 dark:text-slate-300">
+          To access Ex-Rec features, select a Weekly (₦600), Monthly (₦2,000), or Yearly (₦20,000) plan, make payment to Opay, and upload your receipt for Admin verification.
+        </p>
+        <div id="lock-overlay-actions" class="space-y-2 pt-1">
+          <button type="button" onclick="unlockToSubscriptionPage()" class="btn-tactile w-full py-3.5 rounded-2xl bg-gradient-to-r from-burgundy-800 to-crimson-600 text-white font-bold text-sm shadow-lg">
+            Select Plan & Upload Payment Receipt
+          </button>
+          <button type="button" onclick="unlockToContactPage()" class="btn-tactile w-full py-2.5 rounded-2xl ios-glass text-xs font-bold text-emerald-600 flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp"></i> Message Admin on WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    
+    
+    
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+<main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+
+      
+      <div id="user-announcement-feed" class="space-y-2.5 mb-5"></div>
+<section id="view-dashboard" class="view-section active space-y-6">
+
+        <!-- Focused Hero Action Card (Clean & Uncluttered) -->
+        <div class="ios-glass rounded-[2rem] p-6 sm:p-10 text-center relative overflow-hidden">
+          <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-burgundy-800/10 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-crimson-600/10 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-lg mx-auto space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-burgundy-800/10 dark:bg-rose-500/15 text-burgundy-800 dark:text-rose-300 text-xs font-bold">
+              <i class="fa-solid fa-sparkles"></i>
+              <span id="hero-next-customer-badge">Next Up: Customer 1</span>
+            </div>
+
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
+              Ready to Record a Sale?
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              Tap below to log the next customer automatically. Everything updates across your daily, monthly, yearly, and decade ledgers.
+            </p>
+
+            <!-- Primary CTA: RECORD SALE -->
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button type="button" onclick="openRecordSaleModal()" class="btn-tactile w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-burgundy-800 via-burgundy-700 to-crimson-600 text-white font-display font-extrabold text-base sm:text-lg shadow-xl shadow-burgundy-800/30 flex items-center justify-center gap-3">
+                <i class="fa-solid fa-plus-circle text-xl"></i>
+                <span>Record Sale</span>
+              </button>
+
+              <button type="button" onclick="navigateTo('records')" class="btn-tactile w-full sm:w-auto px-6 py-4 rounded-2xl ios-glass font-bold text-sm text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-receipt text-burgundy-700 dark:text-rose-400"></i>
+                <span>View Today's Log</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Today's Pulse Bento Strip (3 Essential Numbers Only) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="ios-glass ios-glass-hover rounded-3xl p-5 flex items-center justify-between cursor-pointer" role="button" tabindex="0" onclick="openTodaysRecords()" onkeydown="if(event.key==='Enter')openTodaysRecords()">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Today's Total Sales</p>
+              <p id="dash-today-sales" class="font-display font-extrabold text-2xl mt-1 text-burgundy-800 dark:text-rose-400">₦0</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-burgundy-800/10 text-burgundy-800 dark:text-rose-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-naira-sign"></i>
+            </div>
+          </div>
+
+          <div class="ios-glass ios-glass-hover rounded-3xl p-5 flex items-center justify-between cursor-pointer" role="button" tabindex="0" onclick="openTodaysRecords()" onkeydown="if(event.key==='Enter')openTodaysRecords()">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Customers Served Today</p>
+              <p id="dash-today-customers" class="font-display font-extrabold text-2xl mt-1">0</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-users"></i>
+            </div>
+          </div>
+
+          <div class="ios-glass ios-glass-hover rounded-3xl p-5 flex items-center justify-between cursor-pointer" onclick="navigateTo('debts')">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Unpaid Debts Today</p>
+              <p id="dash-today-debts" class="font-display font-extrabold text-2xl mt-1 text-crimson-600">₦0</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-crimson-600/10 text-crimson-600 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- GAME CENTER TV STATIONS MODULE (Shown for Game Center / Toggle) -->
+        <!-- =============================================================== -->
+        <div id="game-center-section" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-extrabold text-xl flex items-center gap-2">
+                <i class="fa-solid fa-tv text-burgundy-800 dark:text-rose-400"></i>
+                <span>Game Center TV Stations</span>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">10-minute default countdown per game • Smart non-intrusive notifications when time expires</p>
+            </div>
+            <button type="button" onclick="openAddTvStationModal()" class="btn-tactile px-4 py-2 rounded-xl bg-burgundy-800 text-white text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Add / Configure TV
+            </button>
+          </div>
+
+          <!-- 5 TV Stations Bento Grid -->
+          <div id="tv-stations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- TV 1 to TV 5 Rendered Dynamically -->
+          </div>
+        </div>
+
+      </section>
+<section id="view-products" class="view-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">My Products & Fixed Prices</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Register items once with fixed prices so you never type prices repeatedly during sales.</p>
+          </div>
+          <button type="button" onclick="openAddProductModal()" class="btn-tactile px-5 py-3 rounded-2xl bg-gradient-to-r from-burgundy-800 to-crimson-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus"></i> Register New Product
+          </button>
+        </div>
+
+        <!-- Search Filter -->
+        <div class="ios-glass rounded-2xl p-3 flex items-center gap-3">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 ml-2"></i>
+          <input type="text" id="product-search-input" oninput="renderProductsPage()" placeholder="Search registered products (e.g. Bread, Noodles, Fanta, Predator)..." class="w-full bg-transparent text-sm focus:outline-none" />
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+<section id="view-inventory" class="view-section space-y-6">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Goods In</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Record newly imported goods & restocked quantities.</p>
+        </div>
+
+        <div class="grid gap-6">
+          <!-- Goods In Form -->
+          <div class="ios-glass rounded-3xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center">
+                <i class="fa-solid fa-truck-ramp-box"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg">Record Goods In (New Stock)</h3>
+                <p class="text-xs text-slate-500">Log imported or restocked products</p>
+              </div>
+            </div>
+
+            <form onsubmit="handleRecordGoodsIn(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Product Name</label>
+                <input type="text" id="goods-name" list="goods-name-list" required placeholder="e.g. Indomie Carton, Bread Crate" class="w-full px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-800" />
+              <datalist id="goods-name-list"></datalist>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Quantity / Stock Added</label>
+                  <input type="number" id="goods-qty" required min="1" placeholder="e.g. 24" class="w-full px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Total Cost Amount (₦)</label>
+                  <input type="number" id="goods-amount" required min="1" placeholder="e.g. 15000" class="w-full px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-800" />
+                </div>
+              </div>
+              <button type="submit" class="btn-tactile w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md">
+                <i class="fa-solid fa-check mr-1.5"></i> Record Goods In
+              </button>
+            </form>
+          </div>
+
+          </div>
+<!-- Recent Goods In & Expenses Logs -->
+        <div class="grid gap-6">
+          <div class="ios-glass rounded-3xl p-5">
+            <h4 class="font-bold text-sm mb-3 text-emerald-700 dark:text-emerald-400">Recent Goods In Log</h4>
+            <div id="goods-in-list" class="space-y-2.5 max-h-64 overflow-y-auto"></div>
+          </div>
+          
+        </div>
+      </section>
+<section id="view-debts" class="view-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Customer Debts</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Sales marked as "Not Paid" appear here. Tap "Mark Paid" once the customer settles.</p>
+          </div>
+          <div class="ios-glass px-4 py-2.5 rounded-2xl">
+            <span class="text-xs text-slate-500">Total Outstanding Debt:</span>
+            <span id="total-debts-banner" class="font-display font-extrabold text-lg text-crimson-600 ml-1">₦0</span>
+          </div>
+        </div>
+
+        <div id="debts-list-container" class="space-y-3">
+          <!-- Unpaid sales rendered here -->
+        </div>
+      </section>
+<section id="view-records" class="view-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Daily Sales Record</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Select any date to inspect customer transactions and download an official PDF report.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input type="date" id="records-date-picker" onchange="renderRecordsPage()" class="px-4 py-2.5 rounded-2xl ios-glass text-sm font-semibold focus:outline-none" />
+            <button type="button" onclick="downloadDailyPDF()" class="btn-tactile px-5 py-2.5 rounded-2xl bg-gradient-to-r from-burgundy-800 to-crimson-600 text-white font-bold text-sm shadow-lg flex items-center gap-2">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>Download PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Summary Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="ios-glass rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-slate-500">Gross Sales</p>
+            <p id="rec-gross-sales" class="font-display font-extrabold text-lg mt-0.5">₦0</p>
+          </div>
+          <div class="ios-glass rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-slate-500">Cash Received</p>
+            <p id="rec-cash-received" class="font-display font-extrabold text-lg text-emerald-600 mt-0.5">₦0</p>
+          </div>
+          <div class="ios-glass rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-slate-500">Unpaid Debt</p>
+            <p id="rec-unpaid-debt" class="font-display font-extrabold text-lg text-crimson-600 mt-0.5">₦0</p>
+          </div>
+          <div class="ios-glass rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-slate-500">Total Customers</p>
+            <p id="rec-customer-count" class="font-display font-extrabold text-lg mt-0.5">0</p>
+          </div>
+        </div>
+
+        <!-- Transactions List -->
+        <div class="ios-glass rounded-3xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200/70 dark:border-white/10 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-4">Customer Tag</th>
+                  <th class="py-3.5 px-4">Item / Session</th>
+                  <th class="py-3.5 px-4">Amount</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4">Time</th>
+                </tr>
+              </thead>
+              <tbody id="records-table-body" class="divide-y divide-slate-200/50 dark:divide-white/5 text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+<section id="view-analytics" class="view-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Business Analytics & Ledger</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Track performance across Today, This Week, This Month, This Year, and Ten Years.</p>
+          </div>
+
+          <select class="x-in" style="max-width:220px" onchange="setAnalyticsPeriod(this.value)"><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="week">This Week</option><option value="month">This Month</option><option value="year">This Year</option><option value="decade">Ten Years (Decade)</option></select>
+        </div>
+
+        <!-- 6 Required Financial Metric Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="ios-glass rounded-3xl p-5">
+            <p class="text-xs font-semibold text-slate-500">Total Sales</p>
+            <p id="ana-sales" class="font-display font-extrabold text-2xl mt-1 text-burgundy-800 dark:text-rose-400">₦0</p>
+          </div>
+          <div class="ios-glass rounded-3xl p-5">
+            <p class="text-xs font-semibold text-slate-500">Cash Received</p>
+            <p id="ana-cash" class="font-display font-extrabold text-2xl mt-1 text-emerald-600">₦0</p>
+          </div>
+          <div class="ios-glass rounded-3xl p-5">
+            <p class="text-xs font-semibold text-slate-500">Expenses (Money Out)</p>
+            <p id="ana-expenses" class="font-display font-extrabold text-2xl mt-1 text-amber-600">₦0</p>
+          </div>
+          <div class="ios-glass rounded-3xl p-5">
+            <p class="text-xs font-semibold text-slate-500">Goods In (Stock Cost)</p>
+            <p id="ana-goods-in" class="font-display font-extrabold text-2xl mt-1 text-indigo-600">₦0</p>
+          </div>
+          <div class="ios-glass rounded-3xl p-5">
+            <p class="text-xs font-semibold text-slate-500">Debt Owed</p>
+            <p id="ana-debt" class="font-display font-extrabold text-2xl mt-1 text-crimson-600">₦0</p>
+          </div>
+          <div class="ios-glass rounded-3xl p-5">
+            <p class="text-xs font-semibold text-slate-500">Profit (Paid Sales)</p>
+            <p id="ana-profit" class="font-display font-extrabold text-2xl mt-1 text-emerald-600">₦0</p>
+            <p class="text-[10px] text-slate-400 mt-1">Selling price minus cost price. Items with no cost price are not counted.</p>
+          </div>
+          <div class="ios-glass rounded-3xl p-5 border-2 border-emerald-500/30">
+            <p class="text-xs font-semibold text-slate-500">Left After Expenses</p>
+            <p id="ana-net" class="font-display font-extrabold text-2xl mt-1 text-emerald-600">₦0</p>
+          </div>
+        </div>
+
+        <!-- Scrollable Sales Progress Chart Card -->
+        <div class="ios-glass rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-lg">Sales Progress Chart</h3>
+              <p class="text-xs text-slate-500">Paid sales push the candle up; debts, goods in and expenses push it down. White = closed higher • Burgundy = closed lower</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="setChartGranularity('week')" data-gran="week" class="gran-btn btn-tactile px-3 py-1.5 rounded-xl text-xs font-bold bg-burgundy-800 text-white">Weekly</button>
+              <button type="button" onclick="setChartGranularity('month')" data-gran="month" class="gran-btn btn-tactile px-3 py-1.5 rounded-xl text-xs font-bold ios-glass">Monthly</button>
+              <button type="button" onclick="setChartGranularity('year')" data-gran="year" class="gran-btn btn-tactile px-3 py-1.5 rounded-xl text-xs font-bold ios-glass">Yearly</button>
+              <button type="button" onclick="setChartGranularity('decade')" data-gran="decade" class="gran-btn btn-tactile px-3 py-1.5 rounded-xl text-xs font-bold ios-glass">Decade</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto pb-2">
+            <div class="min-w-[600px] h-72">
+              <canvas id="sales-progress-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+<section id="view-subscription" class="view-section space-y-6">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="px-3 py-1 rounded-full bg-burgundy-800/10 text-burgundy-800 dark:text-rose-300 text-xs font-bold">Ex-Rec Premium Access</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl">Simple, Transparent Pricing</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Unlock full business automation, unlimited customer records, PDF downloads, and decade-long analytics.</p>
+        </div>
+
+        <!-- 3 Pricing Plans Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Weekly Plan -->
+          <div class="ios-glass ios-glass-hover rounded-[2rem] p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-500">Weekly Starter</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-white/10">7 Days</span>
+              </div>
+              <div class="my-4">
+                <span class="font-display font-extrabold text-3xl">₦600</span>
+                <span class="text-xs text-slate-500">/ week</span>
+              </div>
+              <ul class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 mb-6">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Unlimited Daily Sales & Customer Tags</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Product Catalog & Fixed Auto-Pricing</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Game Center 5-TV Countdown Timers</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Debt Tracker, Expenses & Goods In</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Daily PDF Export & Analytics</li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectSubscriptionPlan('Weekly Plan', 600)" class="btn-tactile w-full py-3 rounded-2xl ios-glass font-bold text-sm hover:bg-burgundy-800 hover:text-white">
+              Select Weekly (₦600)
+            </button>
+          </div>
+
+          <!-- Monthly Plan (17% Discount Highlighted) -->
+          <div class="ios-glass ios-glass-hover rounded-[2rem] p-6 flex flex-col justify-between border-2 border-burgundy-800 relative shadow-xl">
+            <div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-gradient-to-r from-burgundy-800 to-crimson-600 text-white text-[11px] font-extrabold shadow-md">
+              SAVE 17% • MOST POPULAR
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-burgundy-800 dark:text-rose-400">Monthly Pro (31 Days)</span>
+              </div>
+              <div class="my-4">
+                <span class="font-display font-extrabold text-4xl text-burgundy-800 dark:text-rose-400">₦2,000</span>
+                <span class="text-xs text-slate-500">/ month</span>
+                <p class="text-[11px] text-slate-400 line-through">₦2,400 (4 weeks × ₦600)</p>
+              </div>
+              <ul class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 mb-6">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Unlimited Daily Sales & Customer Tags</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Product Catalog & Fixed Auto-Pricing</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Game Center 5-TV Countdown Timers</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Debt Tracker, Expenses & Goods In</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Daily PDF Export & Analytics</li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectSubscriptionPlan('Monthly Plan', 2000)" class="btn-tactile w-full py-3.5 rounded-2xl bg-gradient-to-r from-burgundy-800 to-crimson-600 text-white font-bold text-sm shadow-lg">
+              Select Monthly (₦2,000)
+            </button>
+          </div>
+
+          <!-- Yearly Plan (36% Discount) -->
+          <div class="ios-glass ios-glass-hover rounded-[2rem] p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-500">Yearly Enterprise</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600">SAVE 36%</span>
+              </div>
+              <div class="my-4">
+                <span class="font-display font-extrabold text-3xl">₦20,000</span>
+                <span class="text-xs text-slate-500">/ 365 days</span>
+                <p class="text-[11px] text-slate-400 line-through">₦31,200 (52 weeks × ₦600)</p>
+              </div>
+              <ul class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 mb-6">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Unlimited Daily Sales & Customer Tags</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Product Catalog & Fixed Auto-Pricing</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Game Center 5-TV Countdown Timers</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Debt Tracker, Expenses & Goods In</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Daily PDF Export & Analytics</li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectSubscriptionPlan('Yearly Plan', 20000)" class="btn-tactile w-full py-3 rounded-2xl ios-glass font-bold text-sm hover:bg-burgundy-800 hover:text-white">
+              Select Yearly (₦20,000)
+            </button>
+          </div>
+        </div>
+
+        <!-- Bank Transfer Details & Receipt Upload Box -->
+        <div id="payment-instruction-card" class="ios-glass rounded-[2rem] p-6 sm:p-8 border border-burgundy-800/20 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/70 dark:border-white/10">
+            <div>
+              <h3 class="font-display font-extrabold text-xl">Official Payment Account</h3>
+              <p class="text-xs text-slate-500">Transfer your selected plan amount to the account below, then upload your payment receipt.</p>
+            </div>
+            <span id="selected-plan-chip" class="px-4 py-1.5 rounded-full bg-burgundy-800 text-white text-xs font-bold self-start">
+              Selected: Monthly Plan (₦2,000)
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-burgundy-800/5 dark:bg-white/5">
+              <p class="text-[11px] uppercase font-bold text-slate-400">Bank Name</p>
+              <p class="font-display font-extrabold text-lg mt-0.5">Opay</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-burgundy-800/5 dark:bg-white/5 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] uppercase font-bold text-slate-400">Account Number</p>
+                <p class="font-display font-extrabold text-lg mt-0.5 tracking-wider" id="opay-acct-num">7025278855</p>
+              </div>
+              <button type="button" onclick="copyAccountNumber()" class="btn-tactile px-3 py-2 rounded-xl bg-burgundy-800 text-white text-xs font-bold">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+            <div class="p-4 rounded-2xl bg-burgundy-800/5 dark:bg-white/5">
+              <p class="text-[11px] uppercase font-bold text-slate-400">Account Name</p>
+              <p class="font-display font-extrabold text-lg mt-0.5">Excellent Enebia</p>
+            </div>
+          </div>
+
+          <!-- Upload Payment Receipt Form -->
+          <form onsubmit="submitPaymentReceipt(event)" class="space-y-4 pt-2">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Upload Payment Receipt (Image or PDF Document)</label>
+              <input type="file" id="receipt-file-input" accept="image/*,.pdf" required class="w-full text-sm file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-burgundy-800 file:text-white hover:file:bg-burgundy-700 cursor-pointer ios-glass rounded-2xl p-2" />
+            </div>
+            <button type="submit" class="btn-tactile w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-burgundy-800 to-crimson-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Submit Receipt for Admin Verification</span>
+            </button>
+          </form>
+        </div>
+      </section>
+<section id="view-contact" class="view-section max-w-xl mx-auto space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 rounded-3xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-2xl mx-auto">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Direct WhatsApp Support</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Type your message below. When you click Send Message, your message is automatically copied and pre-filled into WhatsApp ready for you to hit send.</p>
+        </div>
+
+        <div class="ios-glass rounded-[2rem] p-6 sm:p-8 space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Your Name / Store</label>
+            <input type="text" id="contact-sender-name" placeholder="Your Business Name" class="w-full px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Message to Ex-Rec Admin</label>
+            <textarea id="contact-whatsapp-msg" rows="4" required placeholder="Hello Ex-Rec Admin, I need help with..." class="w-full px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-800"></textarea>
+          </div>
+          <button type="button" onclick="sendToWhatsApp()" class="btn-tactile w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Send Message on WhatsApp</span>
+          </button>
+        </div>
+      </section>
+<section id="view-settings" class="view-section max-w-xl mx-auto space-y-6">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Workspace Settings</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Customize appearance and workspace options.</p>
+        </div>
+
+        <div id="profile-card" class="ios-glass rounded-[2rem] p-6 hidden">
+          <p class="font-bold text-sm mb-3">My Profile</p>
+          <div class="grid grid-cols-2 gap-3">
+            <figure class="text-center"><img id="profile-photo" alt="My photo" class="w-full aspect-square object-cover rounded-2xl bg-slate-200 dark:bg-white/10" /><figcaption class="text-[11px] text-slate-500 mt-1">Me</figcaption></figure>
+            <figure class="text-center"><img id="profile-bizphoto" alt="Business front" class="w-full aspect-square object-cover rounded-2xl bg-slate-200 dark:bg-white/10" /><figcaption class="text-[11px] text-slate-500 mt-1">Front of my business</figcaption></figure>
+          </div>
+          <p id="profile-name" class="text-xs text-slate-500 mt-3 text-center"></p>
+        </div>
+
+        <div class="ios-glass rounded-[2rem] p-6 space-y-5">
+          <!-- Theme Toggle -->
+          <div class="flex items-center justify-between pb-4 border-b border-slate-200/70 dark:border-white/10">
+            <div>
+              <p class="font-bold text-sm">Dark Mode Appearance</p>
+              <p class="text-xs text-slate-500">Default is Light Theme; switch anytime</p>
+            </div>
+            <button type="button" onclick="toggleDarkMode()" id="dark-mode-toggle-btn" class="btn-tactile px-4 py-2 rounded-xl bg-burgundy-800 text-white text-xs font-bold">
+              Switch to Dark Mode
+            </button>
+          </div>
+
+          <!-- Toggle Game Center Module Visibility -->
+          <div class="flex items-center justify-between pb-4 border-b border-slate-200/70 dark:border-white/10">
+            <div>
+              <p class="font-bold text-sm">Show Game Center TV Timers on Home</p>
+              <p class="text-xs text-slate-500">Enable if your shop also runs gaming TVs</p>
+            </div>
+            <button type="button" onclick="toggleGameCenterVisibility()" id="toggle-gc-btn" class="btn-tactile px-4 py-2 rounded-xl ios-glass text-xs font-bold">
+              Auto
+            </button>
+          </div>
+
+          <!-- Backup -->
+          <div id="backup-row" class="flex items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-sm">Backup My Data</p>
+              <p class="text-xs text-slate-500">Download all your records as a file and keep it safe. Restore loads a backup file back in.</p>
+            </div>
+            <div class="flex flex-col gap-2 shrink-0">
+              <button type="button" onclick="downloadBackup()" class="btn-tactile px-4 py-2 rounded-xl bg-burgundy-800 text-white text-xs font-bold">Download Backup</button>
+              <button type="button" onclick="document.getElementById('restore-file').click()" class="btn-tactile px-4 py-2 rounded-xl ios-glass text-xs font-bold">Restore Backup</button>
+              <input type="file" id="restore-file" accept=".json,application/json" class="hidden" onchange="handleRestoreFile(this)" />
+            </div>
+          </div>
+
+          <!-- Download Full Project .ZIP -->
+        </div>
+      </section>
+</main>
+</div>
+  <script src="js/background.js?v=7"></script>
+  <script src="js/app.js?v=19"></script>
+  <script src="js/cloud.js?v=1"></script>
+  <script src="js/boot.js?v=8"></script>
+  <script src="js/extras.js?v=8"></script>
+  <script src="js/more.js?v=19"></script>
+  <script src="js/biz.js?v=8"></script>
+  <script src="js/alerts.js?v=12"></script>
+  <script src="js/updates.js?v=8"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

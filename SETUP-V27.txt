@@ -1,0 +1,45 @@
+EX-REC V27: ONLINE DATABASE SETUP (do these once, in order)
+
+1) SUPABASE: create the tables and security rules
+   Supabase dashboard > SQL Editor > New query > paste everything from supabase-setup.sql > Run.
+   (It should say "Success". If it shows a red error, send me the message.)
+
+2) SUPABASE: turn OFF email confirmation
+   Authentication > Sign In / Providers > Email > switch OFF "Confirm email" > Save.
+   (Ex-Rec signs people up with their phone number, so no email can be sent.)
+
+3) SUPABASE: create YOUR admin login
+   Authentication > Users > Add user > Create new user
+     Email: admin@exrec.ng      Password: choose a NEW strong password (the old 7025278855 was public on GitHub)
+     Tick "Auto Confirm User" > Create user.
+   Then SQL Editor > New query > run this ONE line:
+     insert into public.admins (uid) select id from auth.users where email = 'admin@exrec.ng';
+
+4) GITHUB: replace ALL the files with the files in this zip (including the js, css and sw.js files), commit.
+   Wait 1-2 minutes for GitHub Pages to publish.
+
+5) PHONES: open the site link, close the browser tab and open it again TWICE (this lets the phone download the new version).
+   If a phone still looks old: Chrome > Settings > Site settings > the site > Clear data.
+
+6) TEST
+   - Admin phone: open .../admin.html, sign in with admin@exrec.ng and your new password.
+   - Other phone: register a store, pick a plan, upload the receipt.
+   - Admin phone: within about 6 seconds the new store and the receipt appear. Approve it.
+   - Other phone: within about 10 seconds the store unlocks.
+
+HOW OFFLINE WORKS NOW
+   - Selling, expenses, stock: work with no internet. Saved on the phone.
+   - A small pill at the bottom-left shows: Offline / Uploading / Saved online.
+   - From 7pm, if records are waiting, a red bar tells the shopkeeper to turn on data, with an "Upload now" button.
+   - Paying, sending a receipt, registering and the first sign-in on a new phone need internet. The app says so.
+   - Records upload automatically the moment data is on (even from the background tab).
+
+THINGS TO KNOW
+   - Passwords are now kept by Supabase (hashed). They are no longer in the code or the browser data.
+   - Minimum password length is 6.
+   - The first time the admin signs in on a phone, any old test data saved only on that phone is cleared (the online data replaces it).
+   - An old test store account on the SAME phone it was created on can sign in once with its old password; it is moved online.
+   - If you delete a store in the admin page, its phone number stays reserved in Supabase Auth. To free it:
+     Authentication > Users > delete that user.
+   - Each store's records are saved as one block. If the same store logs in on two phones and records on both while
+     offline, the last one to upload wins. Tell shopkeepers to use one phone.
